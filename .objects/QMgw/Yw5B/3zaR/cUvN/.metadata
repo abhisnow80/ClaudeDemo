@@ -1,0 +1,15 @@
+﻿{
+  "Name": "Loan Amount Input",
+  "Description": "The Loan Amount Requested numeric input field on the Loan Application form",
+  "Type": "Element",
+  "TaxonomyType": "Input",
+  "Id": "cUvNBqzUukGzBaz67jforA",
+  "Reference": "Ndm_Cg4DPkWnAyAK9eCfPA/cUvNBqzUukGzBaz67jforA",
+  "ParentRef": "Ndm_Cg4DPkWnAyAK9eCfPA/3zaRdBC8Y02nhXtLbiBJMQ",
+  "Created": "2026-08-21T22:29:13.9163408Z",
+  "Updated": "2026-08-21T22:29:13.9163408Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

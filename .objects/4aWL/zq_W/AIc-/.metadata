@@ -1,0 +1,14 @@
+﻿{
+  "Name": "UiBank Loan Result",
+  "Description": "The Loan Result page of the UiBank demo web application, shown after submitting a loan application, displaying the outcome and the new loan ID",
+  "Type": "Screen",
+  "Id": "AIc-bM3qJ0KzDrqzUIIvgQ",
+  "Reference": "Ndm_Cg4DPkWnAyAK9eCfPA/AIc-bM3qJ0KzDrqzUIIvgQ",
+  "ParentRef": "Ndm_Cg4DPkWnAyAK9eCfPA/zq_W5CKLdkGneivSSatTDA",
+  "Created": "2026-08-21T22:34:03.3951984Z",
+  "Updated": "2026-08-21T22:34:03.3951984Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

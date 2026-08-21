@@ -1,0 +1,12 @@
+﻿{
+  "Name": "UiBank Loan Apply_App",
+  "Type": "App",
+  "Id": "QMgwvqD6Fkm7XQufYf_7ZA",
+  "Reference": "Ndm_Cg4DPkWnAyAK9eCfPA/QMgwvqD6Fkm7XQufYf_7ZA",
+  "Created": "2026-08-21T22:28:10.5177693Z",
+  "Updated": "2026-08-21T22:28:10.5177693Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

@@ -1,0 +1,12 @@
+﻿{
+  "Name": "UiBank Loan Result_App",
+  "Type": "App",
+  "Id": "4aWLolzf0EKjPSYfqMBvsw",
+  "Reference": "Ndm_Cg4DPkWnAyAK9eCfPA/4aWLolzf0EKjPSYfqMBvsw",
+  "Created": "2026-08-21T22:34:03.3580865Z",
+  "Updated": "2026-08-21T22:34:03.3580865Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

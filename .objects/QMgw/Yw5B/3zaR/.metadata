@@ -1,0 +1,14 @@
+﻿{
+  "Name": "UiBank Loan Apply",
+  "Description": "The Loan Application page of the UiBank demo web application, where a requester fills in email, loan amount, loan term, income, and age to submit a loan application",
+  "Type": "Screen",
+  "Id": "3zaRdBC8Y02nhXtLbiBJMQ",
+  "Reference": "Ndm_Cg4DPkWnAyAK9eCfPA/3zaRdBC8Y02nhXtLbiBJMQ",
+  "ParentRef": "Ndm_Cg4DPkWnAyAK9eCfPA/Yw5BsFcfKEiigWFMwX5MGQ",
+  "Created": "2026-08-21T22:28:10.6384994Z",
+  "Updated": "2026-08-21T22:28:10.6384994Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

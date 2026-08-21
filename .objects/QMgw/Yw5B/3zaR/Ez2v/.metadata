@@ -1,0 +1,15 @@
+﻿{
+  "Name": "Age Input",
+  "Description": "The Age numeric input field on the Loan Application form",
+  "Type": "Element",
+  "TaxonomyType": "Input",
+  "Id": "Ez2vvwDoekewAfb0GTA9sQ",
+  "Reference": "Ndm_Cg4DPkWnAyAK9eCfPA/Ez2vvwDoekewAfb0GTA9sQ",
+  "ParentRef": "Ndm_Cg4DPkWnAyAK9eCfPA/3zaRdBC8Y02nhXtLbiBJMQ",
+  "Created": "2026-08-21T22:29:14.7194539Z",
+  "Updated": "2026-08-21T22:29:14.7194539Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

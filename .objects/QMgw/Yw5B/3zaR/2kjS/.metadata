@@ -1,0 +1,15 @@
+﻿{
+  "Name": "Annual Income Input",
+  "Description": "The Current Yearly Income (Before Taxes) numeric input field on the Loan Application form",
+  "Type": "Element",
+  "TaxonomyType": "Input",
+  "Id": "2kjSIHu4q0CDabvtMndQIQ",
+  "Reference": "Ndm_Cg4DPkWnAyAK9eCfPA/2kjSIHu4q0CDabvtMndQIQ",
+  "ParentRef": "Ndm_Cg4DPkWnAyAK9eCfPA/3zaRdBC8Y02nhXtLbiBJMQ",
+  "Created": "2026-08-21T22:29:14.4828398Z",
+  "Updated": "2026-08-21T22:29:14.4828398Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

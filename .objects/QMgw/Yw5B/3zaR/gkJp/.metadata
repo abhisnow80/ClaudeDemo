@@ -1,0 +1,15 @@
+﻿{
+  "Name": "Email Input",
+  "Description": "The Email Address of Requester input field on the Loan Application form",
+  "Type": "Element",
+  "TaxonomyType": "Input",
+  "Id": "gkJpNVDC0EW50JoO4cfQ0A",
+  "Reference": "Ndm_Cg4DPkWnAyAK9eCfPA/gkJpNVDC0EW50JoO4cfQ0A",
+  "ParentRef": "Ndm_Cg4DPkWnAyAK9eCfPA/3zaRdBC8Y02nhXtLbiBJMQ",
+  "Created": "2026-08-21T22:29:13.6325661Z",
+  "Updated": "2026-08-21T22:29:13.6325661Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.4.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}
