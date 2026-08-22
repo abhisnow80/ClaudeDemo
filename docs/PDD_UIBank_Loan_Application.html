@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Process Definition Document (PDD)</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+      background-color: #ffffff;
+    }
+    h1 {
+      font-size: 2.2rem;
+      border-bottom: 2px solid #0056b3;
+      color: #0056b3;
+      padding-bottom: 10px;
+      margin-top: 40px;
+    }
+    h2 {
+      font-size: 1.6rem;
+      color: #333;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 8px;
+      margin-top: 30px;
+    }
+    h3 {
+      font-size: 1.2rem;
+      color: #555;
+      margin-top: 20px;
+    }
+    p {
+      margin: 1em 0;
+      text-align: justify;
+    }
+    ul {
+      margin: 1em 0;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    .table-container {
+      overflow-x: auto;
+      margin: 20px 0;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      background-color: #fff;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #0056b3;
+      color: white;
+      font-weight: bold;
+    }
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+    blockquote {
+      background: #f9f9f9;
+      border-left: 5px solid #0056b3;
+      margin: 1.5em 0;
+      padding: 0.5em 15px;
+      color: #555;
+    }
+    pre {
+      background-color: #f4f4f4;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 15px;
+      overflow-x: auto;
+      font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+      font-size: 0.85rem;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+      background-color: #f4f4f4;
+      padding: 2px 4px;
+      border-radius: 3px;
+      font-size: 0.9em;
+    }
+    pre code {
+      padding: 0;
+      background-color: transparent;
+      font-size: inherit;
+    }
+    @media print {
+      body {
+        margin: 20mm;
+      }
+      h1, h2, h3, tr {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Process Definition Document (PDD)</h1><h2>UIBank Loan Application Automation</h2><p><strong>Document Version:</strong> 1.0</p><p><strong>Date:</strong> August 22, 2026</p><p><strong>Author:</strong> RPA Team</p><p><strong>Project:</strong> ClaudeDemo - UIBank Loan Application Bot</p><p>---</p><h2>1. Executive Summary</h2><h3>1.1 Process Overview</h3><p>This document defines the automated process for submitting loan applications to UIBank's online platform (https://uibank.uipath.com/loans/apply). The RPA bot will read loan application data from an Excel file, navigate to the UIBank website, fill in the required fields, submit the application, and capture the result.</p><h3>1.2 Business Objectives</h3><ul><li><strong>Efficiency:</strong> Reduce manual data entry time from 5-10 minutes per application to under 1 minute</li><li><strong>Accuracy:</strong> Eliminate human errors in data transcription</li><li><strong>Scalability:</strong> Process multiple loan applications in batch mode</li><li><strong>Audit Trail:</strong> Maintain logs of all submissions with timestamps and results</li></ul><h3>1.3 Scope</h3><p><strong>In Scope:</strong></p><ul><li>Reading loan application data from Excel (TestData.xlsx)</li><li>Navigating to UIBank loan application page</li><li>Filling all required form fields</li><li>Submitting the application</li><li>Capturing confirmation or error messages</li><li>Logging execution results</li></ul><p><strong>Out of Scope:</strong></p><ul><li>Credit score verification</li><li>Document upload/attachment handling</li><li>Post-submission follow-up processes</li><li>Application status tracking after submission</li></ul><p>---</p><h2>2. Process Flow</h2><h3>2.1 High-Level Process Steps</h3><pre><code>START
+  ↓
+1. Initialize Bot
+  ↓
+2. Read Configuration (Config.xlsx)
+  ↓
+3. Read Test Data (TestData.xlsx)
+  ↓
+4. FOR EACH Application Record
+  ↓
+5.   Open Browser → Navigate to UIBank
+  ↓
+6.   Fill Personal Information
+  ↓
+7.   Fill Loan Details
+  ↓
+8.   Fill Employment Information
+  ↓
+9.   Fill Address Information
+  ↓
+10.  Click Submit Button
+  ↓
+11.  Capture Result (Success/Error)
+  ↓
+12.  Log Transaction Result
+  ↓
+13.  Close Browser
+  ↓
+14. NEXT Application
+  ↓
+15. Generate Summary Report
+  ↓
+END
+</code></pre><h3>2.2 Detailed Process Description</h3><h4>Step 1-3: Initialization</h4><ul><li>Bot reads configuration settings (URL, timeouts, retry counts)</li><li>Bot loads test data containing loan application information</li><li>Bot initializes logging mechanism</li></ul><h4>Step 4-14: Main Processing Loop</h4><p>For each row in the test data:</p><p>1. <strong>Open Browser:</strong> Launch Chrome/Edge browser</p><p>2. <strong>Navigate:</strong> Go to https://uibank.uipath.com/loans/apply</p><p>3. <strong>Personal Information:</strong></p><ul><li>Enter First Name</li><li>Enter Last Name</li><li>Enter Email Address</li><li>Enter Phone Number</li><p>4. <strong>Loan Details:</strong></p><li>Enter Loan Amount</li><li>Select Loan Purpose (dropdown)</li><li>Enter Loan Term (months)</li><p>5. <strong>Employment Information:</strong></p><li>Select Employment Status</li><li>Enter Annual Income</li><p>6. <strong>Address Information:</strong></p><li>Enter Street Address</li><li>Enter City</li><li>Select State (dropdown)</li><li>Enter ZIP Code</li><p>7. <strong>Submit:</strong> Click the Submit button</p><p>8. <strong>Capture Result:</strong> Read confirmation message or error</p><p>9. <strong>Log:</strong> Record transaction details with timestamp</p><p>10. <strong>Cleanup:</strong> Close browser</p></ul><h4>Step 15: Finalization</h4><ul><li>Generate summary report with success/failure counts</li><li>Send notification (if configured)</li></ul><p>---</p><h2>3. Input Requirements</h2><h3>3.1 Configuration File (Config.xlsx)</h3><div class="table-container"><table><tr><th>Parameter</th><th>Description</th><th>Example Value</th></tr><tr><td>URL</td><td>UIBank loan application URL</td><td>https://uibank.uipath.com/loans/apply</td></tr><tr><td>BrowserType</td><td>Browser to use</td><td>Chrome</td></tr><tr><td>Timeout</td><td>Page load timeout (seconds)</td><td>30</td></tr><tr><td>RetryCount</td><td>Number of retries on failure</td><td>3</td></tr><tr><td>LogPath</td><td>Path for log files</td><td>./Logs/</td></tr></table></div><h3>3.2 Test Data File (TestData.xlsx)</h3><div class="table-container"><table><tr><th>Field</th><th>Data Type</th><th>Required</th><th>Example</th></tr><tr><td>FirstName</td><td>Text</td><td>Yes</td><td>John</td></tr><tr><td>LastName</td><td>Text</td><td>Yes</td><td>Doe</td></tr><tr><td>Email</td><td>Email</td><td>Yes</td><td>john.doe@email.com</td></tr><tr><td>Phone</td><td>Text</td><td>Yes</td><td>(555) 123-4567</td></tr><tr><td>LoanAmount</td><td>Number</td><td>Yes</td><td>50000</td></tr><tr><td>LoanPurpose</td><td>Text</td><td>Yes</td><td>Home Improvement</td></tr><tr><td>LoanTerm</td><td>Number</td><td>Yes</td><td>60</td></tr><tr><td>EmploymentStatus</td><td>Text</td><td>Yes</td><td>Employed</td></tr><tr><td>AnnualIncome</td><td>Number</td><td>Yes</td><td>85000</td></tr><tr><td>Address</td><td>Text</td><td>Yes</td><td>123 Main Street</td></tr><tr><td>City</td><td>Text</td><td>Yes</td><td>New York</td></tr><tr><td>State</td><td>Text</td><td>Yes</td><td>NY</td></tr><tr><td>ZipCode</td><td>Text</td><td>Yes</td><td>10001</td></tr></table></div><p>---</p><h2>4. Output & Results</h2><h3>4.1 Expected Outputs</h3><ul><li><strong>Success Confirmation:</strong> "Application submitted successfully" message with reference number</li><li><strong>Error Messages:</strong> Specific error text (e.g., "Invalid email format", "Loan amount exceeds limit")</li><li><strong>Log File:</strong> Transaction-level execution logs with timestamps</li><li><strong>Summary Report:</strong> Excel/CSV file with processing results</li></ul><h3>4.2 Result Codes</h3><div class="table-container"><table><tr><th>Code</th><th>Description</th></tr><tr><td>SUCCESS</td><td>Application submitted successfully</td></tr><tr><td>VALIDATION_ERROR</td><td>Form validation failed</td></tr><tr><td>NETWORK_ERROR</td><td>Connection or timeout issue</td></tr><tr><td>ELEMENT_NOT_FOUND</td><td>UI element not located</td></tr><tr><td>BUSINESS_EXCEPTION</td><td>Business rule violation</td></tr></table></div><p>---</p><h2>5. Exception Scenarios</h2><h3>5.1 Technical Exceptions</h3><div class="table-container"><table><tr><th>Exception</th><th>Handling Strategy</th></tr><tr><td>Website down/unavailable</td><td>Retry 3 times with 10-second delay, then skip and log</td></tr><tr><td>Element not found</td><td>Take screenshot, retry with alternative selector, log error</td></tr><tr><td>Browser crash</td><td>Restart browser, retry current transaction</td></tr><tr><td>Timeout</td><td>Increase timeout dynamically, retry operation</td></tr></table></div><h3>5.2 Business Exceptions</h3><div class="table-container"><table><tr><th>Exception</th><th>Handling Strategy</th></tr><tr><td>Invalid loan amount</td><td>Log as business exception, skip record, continue</td></tr><tr><td>Missing required field</td><td>Log validation error, skip record, continue</td></tr><tr><td>Duplicate application</td><td>Capture error message, log, continue</td></tr><tr><td>Email format invalid</td><td>Log validation error, skip record, continue</td></tr></table></div><p>---</p><h2>6. Business Rules</h2><h3>6.1 Validation Rules</h3><ul><li><strong>Loan Amount:</strong> Must be between $1,000 and $500,000</li><li><strong>Loan Term:</strong> Must be between 12 and 360 months</li><li><strong>Email:</strong> Must be valid email format</li><li><strong>Phone:</strong> Must be valid US phone format</li><li><strong>Annual Income:</strong> Must be greater than 0</li><li><strong>ZIP Code:</strong> Must be 5 digits</li></ul><h3>6.2 Processing Rules</h3><ul><li>Process records sequentially (no parallel processing)</li><li>Skip invalid records and continue with next</li><li>Maximum 3 retry attempts per transaction</li><li>Close browser after each transaction (clean state)</li><li>Log all activities regardless of success/failure</li></ul><p>---</p><h2>7. Prerequisites and Assumptions</h2><h3>7.1 Prerequisites</h3><ul><li>UiPath Studio installed (version 2024.10 or later)</li><li>Windows operating system (Windows 10/11 or Windows Server)</li><li>Chrome or Edge browser installed</li><li>Internet connectivity</li><li>Valid test data in TestData.xlsx</li><li>Write permissions for log directory</li></ul><h3>7.2 Assumptions</h3><ul><li>UIBank website structure remains consistent</li><li>All form fields are accessible and do not require authentication</li><li>No CAPTCHA or anti-bot mechanisms in place</li><li>Form submission provides clear success/error feedback</li><li>Browser runs in normal (non-headless) mode for debugging</li></ul><p>---</p><h2>8. Performance Metrics</h2><h3>8.1 Key Performance Indicators (KPIs)</h3><ul><li><strong>Processing Time:</strong> Average 45-60 seconds per application</li><li><strong>Success Rate:</strong> Target >95% for valid data</li><li><strong>Error Rate:</strong> <5% for properly formatted input data</li><li><strong>Throughput:</strong> 50-80 applications per hour</li></ul><h3>8.2 SLA Requirements</h3><ul><li>Bot availability: 99% during business hours</li><li>Maximum execution time: 2 minutes per transaction</li><li>Log retention: 90 days</li></ul><p>---</p><h2>9. Stakeholders</h2><div class="table-container"><table><tr><th>Role</th><th>Name/Department</th><th>Responsibility</th></tr><tr><td>Process Owner</td><td>Loan Operations</td><td>Process approval and monitoring</td></tr><tr><td>RPA Developer</td><td>RPA Team</td><td>Bot development and maintenance</td></tr><tr><td>Business Analyst</td><td>Business Analysis</td><td>Requirements gathering and validation</td></tr><tr><td>IT Support</td><td>IT Operations</td><td>Infrastructure and access management</td></tr></table></div><p>---</p><h2>10. Glossary</h2><div class="table-container"><table><tr><th>Term</th><th>Definition</th></tr><tr><td>RPA</td><td>Robotic Process Automation</td></tr><tr><td>Bot</td><td>Automated software agent</td></tr><tr><td>Selector</td><td>UI element identifier in UiPath</td></tr><tr><td>XAML</td><td>Workflow definition file format</td></tr><tr><td>Transaction</td><td>Single loan application submission</td></tr><tr><td>Business Exception</td><td>Validation or rule violation error</td></tr><tr><td>System Exception</td><td>Technical or infrastructure error</td></tr></table></div><p>---</p><h2>11. Revision History</h2><div class="table-container"><table><tr><th>Version</th><th>Date</th><th>Author</th><th>Changes</th></tr><tr><td>1.0</td><td>2026-08-22</td><td>RPA Team</td><td>Initial document creation</td></tr></table></div><p>---</p><p><strong>Document Status:</strong> Approved</p><p><strong>Next Review Date:</strong> 2026-11-22</p>
+</body>
+</html>

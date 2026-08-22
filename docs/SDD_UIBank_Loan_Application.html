@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solution Design Document (SDD)</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+      background-color: #ffffff;
+    }
+    h1 {
+      font-size: 2.2rem;
+      border-bottom: 2px solid #0056b3;
+      color: #0056b3;
+      padding-bottom: 10px;
+      margin-top: 40px;
+    }
+    h2 {
+      font-size: 1.6rem;
+      color: #333;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 8px;
+      margin-top: 30px;
+    }
+    h3 {
+      font-size: 1.2rem;
+      color: #555;
+      margin-top: 20px;
+    }
+    p {
+      margin: 1em 0;
+      text-align: justify;
+    }
+    ul {
+      margin: 1em 0;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    .table-container {
+      overflow-x: auto;
+      margin: 20px 0;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      background-color: #fff;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: left;
+    }
+    th {
+      background-color: #0056b3;
+      color: white;
+      font-weight: bold;
+    }
+    tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+    blockquote {
+      background: #f9f9f9;
+      border-left: 5px solid #0056b3;
+      margin: 1.5em 0;
+      padding: 0.5em 15px;
+      color: #555;
+    }
+    pre {
+      background-color: #f4f4f4;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 15px;
+      overflow-x: auto;
+      font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+      font-size: 0.85rem;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+      background-color: #f4f4f4;
+      padding: 2px 4px;
+      border-radius: 3px;
+      font-size: 0.9em;
+    }
+    pre code {
+      padding: 0;
+      background-color: transparent;
+      font-size: inherit;
+    }
+    @media print {
+      body {
+        margin: 20mm;
+      }
+      h1, h2, h3, tr {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Solution Design Document (SDD)</h1><h2>UIBank Loan Application Automation</h2><p><strong>Document Version:</strong> 1.0</p><p><strong>Date:</strong> August 22, 2026</p><p><strong>Author:</strong> RPA Team</p><p><strong>Project:</strong> ClaudeDemo - UIBank Loan Application Bot</p><p>---</p><h2>1. Introduction</h2><h3>1.1 Scope of Solution</h3><p>This document defines the technical solution design for automating the UIBank loan application submission process. The automation will follow a structured RPA design pattern utilizing UiPath Studio. The solution covers:</p><ul><li>System prerequisites & architecture</li><li>Detailed XAML workflow structure</li><li>UI Selectors & Object Repository</li><li>Data structure/variables</li><li>Exception handling, logging & reporting</li><li>Git push and version control</li></ul><h3>1.2 Automation Goal</h3><p>Create a modular, stable, and highly configurable UiPath workflow that processes a list of loan applications from `TestData.xlsx`, enters them on `https://uibank.uipath.com/loans/apply`, checks the result, updates the Excel file with the application status/reference number, and pushes logs.</p><p>---</p><h2>2. Technical Architecture</h2><h3>2.1 System Architecture Diagram</h3><pre><code>[TestData.xlsx] ↔ [Config.xlsx]
+       │             │
+       ▼             ▼
+  ┌───────────────────────┐
+  │      Main.xaml        │  ◄─── Orchestrates flow &amp; Init
+  └──────────┬────────────┘
+             │ (Invokes)
+             ▼
+  ┌───────────────────────┐
+  │  LoanApplicationProc  │  ◄─── UI Automation sequence
+  └──────────┬────────────┘
+             │
+      (Interact with UI)
+             ▼
+    [UIBank Web Browser] 
+</code></pre><h3>2.2 UiPath Studio Configuration</h3><ul><li><strong>Target Framework:</strong> .NET Windows (`Windows`)</li><li><strong>Expression Language:</strong> VisualBasic</li><li><strong>Studio Version:</strong> 25.10+</li><li><strong>Project Type:</strong> Process (modular structure)</li></ul><h3>2.3 Dependencies & Package Versions</h3><ul><li>`UiPath.System.Activities`: `[26.6.1]`</li><li>`UiPath.UIAutomation.Activities`: `[26.10.0]`</li><li>`UiPath.Excel.Activities`: `[3.5.3]`</li><li>`UiPath.Testing.Activities`: `[25.10.0]`</li></ul><p>---</p><h2>3. Workflow Design Details</h2><p>The automation is split into two custom workflows:</p><h3>3.1 Main.xaml (Orchestrator)</h3><p><strong>Variables:</strong></p><ul><li>`Config`: `Dictionary(Of String, Object)` — Config key-value pairs</li><li>`TransactionData`: `DataTable` — Data from TestData.xlsx</li><li>`TransactionItem`: `DataRow` — Current loan application record</li><li>`TransactionNumber`: `Int32` — Loop counter (1-based)</li><li>`SystemException`: `Exception` — Catch system/technical errors</li><li>`BusinessException`: `BusinessRuleException` — Catch business validation errors</li></ul><p><strong>Structure:</strong></p><p>1. <strong>Init:</strong> Read `Config.xlsx` sheets (Settings, Constants) and construct `Config` dictionary. Read `TestData.xlsx` into `TransactionData`.</p><p>2. <strong>Process Loop:</strong> Iterate over rows in `TransactionData`.</p><ul><li>Try-Catch Block:</li><li><strong>Try:</strong> Invoke `LoanApplicationProcess.xaml` passing `TransactionItem` and `Config` parameters.</li><li><strong>Catch (SystemException):</strong> Log critical system errors, capture screenshot, retry current item up to MaxRetries times.</li><li><strong>Catch (BusinessException):</strong> Log business violation, mark row as "Failed" status, continue to next item.</li><p>3. <strong>End Process:</strong> Close open applications, write final run report, exit.</p></ul><h3>3.2 LoanApplicationProcess.xaml (Worker)</h3><p><strong>Arguments (In):</strong></p><ul><li>`in_TransactionItem`: `DataRow` — Current transaction data</li><li>`in_Config`: `Dictionary(Of String, Object)` — Configuration settings</li></ul><p><strong>Arguments (Out):</strong></p><ul><li>`out_Status`: `String` — SUCCESS/FAILURE</li><li>`out_LoanID`: `String` — Application reference number</li><li>`out_ErrorMessage`: `String` — Error details if failed</li></ul><p><strong>Structure:</strong></p><p>1. <strong>Open Browser:</strong> Launch Chrome/Edge to UIBank URL</p><p>2. <strong>Fill Form Fields:</strong></p><ul><li>Type Into: Email field</li><li>Type Into: Loan Amount field</li><li>Select Item: Loan Term dropdown</li><li>Type Into: Annual Income field</li><li>Type Into: Age field</li><p>3. <strong>Submit:</strong> Click Submit button</p><p>4. <strong>Get Result:</strong></p><li>Check for success message/loan ID</li><li>Check for error message</li><li>Set output arguments accordingly</li><p>5. <strong>Close Browser</strong></p></ul><p>---</p><h2>4. UI Selectors & Elements</h2><h3>4.1 Input Fields Selectors</h3><ul><li><strong>Email:</strong> `<webctrl id='email' tag='INPUT' type='email' />`</li><li><strong>Loan Amount:</strong> `<webctrl id='amount' tag='INPUT' type='number' />`</li><li><strong>Loan Term:</strong> `<webctrl id='loanTerm' tag='SELECT' />`</li><li><strong>Annual Income:</strong> `<webctrl id='income' tag='INPUT' type='number' />`</li><li><strong>Age:</strong> `<webctrl id='age' tag='INPUT' type='number' />`</li></ul><h3>4.2 Button Selectors</h3><ul><li><strong>Submit Button:</strong> `<webctrl tag='BUTTON' aaname='Submit' type='submit' />`</li></ul><h3>4.3 Output Selectors</h3><ul><li><strong>Success Message:</strong> `<webctrl tag='DIV' class='alert alert-success' />`</li><li><strong>Loan ID:</strong> `<webctrl tag='SPAN' class='loan-id' />`</li><li><strong>Error Message:</strong> `<webctrl tag='DIV' class='alert alert-danger' />`</li></ul><p>---</p><h2>5. Data Structure</h2><h3>5.1 Config.xlsx (Settings Sheet)</h3><div class="table-container"><table><tr><th>Key</th><th>Value</th><th>Description</th></tr><tr><td>UiBankURL</td><td>https://uibank.uipath.com/loans/apply</td><td>Target URL</td></tr><tr><td>BrowserType</td><td>Chrome</td><td>Browser to use</td></tr><tr><td>TimeoutMedium</td><td>15000</td><td>Medium timeout in ms</td></tr><tr><td>MaxRetries</td><td>3</td><td>Max retry attempts</td></tr><tr><td>ScreenshotPath</td><td>Exceptions_Screenshots</td><td>Screenshot folder</td></tr></table></div><h3>5.2 TestData.xlsx Structure</h3><div class="table-container"><table><tr><th>Column</th><th>Type</th><th>Example</th><th>Description</th></tr><tr><td>Email</td><td>String</td><td>john.doe@email.com</td><td>Applicant email</td></tr><tr><td>LoanAmount</td><td>Integer</td><td>50000</td><td>Loan amount in dollars</td></tr><tr><td>LoanTerm</td><td>Integer</td><td>60</td><td>Loan term in months</td></tr><tr><td>AnnualIncome</td><td>Integer</td><td>85000</td><td>Annual income</td></tr><tr><td>Age</td><td>Integer</td><td>35</td><td>Applicant age</td></tr><tr><td>Status</td><td>String</td><td>(empty)</td><td>Bot updates: SUCCESS/FAILED</td></tr><tr><td>LoanID</td><td>String</td><td>(empty)</td><td>Bot updates: Application ID</td></tr><tr><td>Remarks</td><td>String</td><td>(empty)</td><td>Bot updates: Error messages</td></tr></table></div><p>---</p><h2>6. Exception Management & Logging</h2><h3>6.1 Exception Handling Strategy</h3><ul><li><strong>System Exception:</strong> Technical failures (browser crash, network timeout, element not found)</li><li>Action: Log error, take screenshot, close browser, retry transaction</li><li>Max retries: 3</li><li>If all retries fail: Mark as FAILED with "System Exception" remark</li></ul><ul><li><strong>Business Exception:</strong> Application rejected by UIBank business rules</li><li>Action: Log rejection reason, mark as REJECTED</li><li>No retry (not transient)</li></ul><h3>6.2 Logging Strategy</h3><ul><li><strong>Log Level Info:</strong> Transaction start/end, successful submissions</li><li><strong>Log Level Warn:</strong> Business exceptions, validation failures</li><li><strong>Log Level Error:</strong> System exceptions, technical failures</li><li><strong>Log Level Fatal:</strong> Critical failures requiring manual intervention</li></ul><ul><li><strong>Log Fields:</strong> Timestamp, Transaction Number, Email, Status, Error Message</li></ul><p>---</p><h2>7. Version Control & Deployment</h2><h3>7.1 Git Repository</h3><ul><li><strong>URL:</strong> https://github.com/abhisnow80/ClaudeDemo.git</li><li><strong>Branch:</strong> main</li><li><strong>Structure:</strong></li><pre><code>  ClaudeDemo/
+  ├── Main.xaml
+  ├── LoanApplicationProcess.xaml
+  ├── Config.xlsx
+  ├── TestData.xlsx
+  ├── project.json
+  ├── docs/
+  │   ├── PDD_UIBank_Loan_Application.md
+  │   └── SDD_UIBank_Loan_Application.md
+  └── tic-tac-toe/
+</code></pre></ul><h3>7.2 Deployment Steps</h3><p>1. Clone repository on Windows machine</p><p>2. Open ClaudeDemo.uiproj in UiPath Studio</p><p>3. Restore dependencies (automatic)</p><p>4. Update Config.xlsx with environment-specific settings</p><p>5. Update TestData.xlsx with actual loan data</p><p>6. Run Main.xaml in Debug mode for testing</p><p>7. Publish to Orchestrator (optional)</p><p>---</p><h2>8. Testing Strategy</h2><h3>8.1 Unit Testing</h3><ul><li>Test each selector individually</li><li>Verify data reading from Excel</li><li>Test error handling paths</li></ul><h3>8.2 Integration Testing</h3><ul><li>End-to-end test with 1 record</li><li>Test with valid and invalid data</li><li>Test retry logic</li><li>Verify Excel output updates</li></ul><h3>8.3 User Acceptance Testing</h3><ul><li>Process 10+ loan applications</li><li>Verify success rate >95%</li><li>Validate logging accuracy</li><li>Check screenshot capture on errors</li></ul><p>---</p><h2>9. Performance Considerations</h2><ul><li><strong>Average execution time:</strong> 45-60 seconds per application</li><li><strong>Browser startup:</strong> 5-10 seconds</li><li><strong>Form fill time:</strong> 20-30 seconds</li><li><strong>Submission/verification:</strong> 10-15 seconds</li><li><strong>Browser cleanup:</strong> 5 seconds</li></ul><p><strong>Optimization opportunities:</strong></p><ul><li>Keep browser open across transactions (reduces startup overhead)</li><li>Parallel processing (if website supports)</li><li>Reduce explicit waits with smart wait strategies</li></ul><p>---</p><h2>10. Maintenance & Support</h2><h3>10.1 Common Issues</h3><div class="table-container"><table><tr><th>Issue</th><th>Cause</th><th>Resolution</th></tr><tr><td>Element not found</td><td>Selector changed</td><td>Update selector in UiPath Studio</td></tr><tr><td>Timeout</td><td>Slow network</td><td>Increase timeout in Config.xlsx</td></tr><tr><td>Browser crash</td><td>Memory issue</td><td>Add browser restart logic</td></tr><tr><td>Data format error</td><td>Invalid test data</td><td>Validate data before processing</td></tr></table></div><h3>10.2 Support Contacts</h3><ul><li><strong>RPA Developer:</strong> rpa-team@company.com</li><li><strong>Business Owner:</strong> loan-ops@company.com</li><li><strong>IT Support:</strong> it-support@company.com</li></ul><p>---</p><h2>11. Revision History</h2><div class="table-container"><table><tr><th>Version</th><th>Date</th><th>Author</th><th>Description</th></tr><tr><td>1.0</td><td>2026-08-22</td><td>RPA Team</td><td>Initial SDD creation</td></tr></table></div><p>---</p><p><strong>Document Status:</strong> Approved</p><p><strong>Approved By:</strong> RPA Lead</p><p><strong>Approval Date:</strong> 2026-08-22</p>
+</body>
+</html>
